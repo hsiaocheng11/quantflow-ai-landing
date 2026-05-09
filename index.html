@@ -1,0 +1,427 @@
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>QuantFlow AI</title>
+  <style>
+    :root {
+      --primary: #00f0ff;
+      --secondary: #0099cc;
+      --bg-dark: #0b0b0b;
+      --bg-mid: #1a1a1a;
+      --bg-light: #2d2d2d;
+      --text-main: #ffffff;
+      --text-secondary: #cccccc;
+      --transition: all 0.3s ease-in-out;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    html, body {
+      scroll-behavior: smooth;
+    }
+    body {
+      background: var(--bg-dark);
+      color: var(--text-main);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.6;
+    }
+    header {
+      position: fixed;
+      width: 100%;
+      background: rgba(11, 11, 11, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      padding: 1rem 2rem;
+      margin: auto;
+    }
+    .logo {
+      color: var(--primary);
+      font-weight: 600;
+      font-size: 1.5rem;
+      background: linear-gradient(to right, #00f0ff 0%, #0099cc 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    .nav-links a {
+      color: var(--text-main);
+      text-decoration: none;
+      font-weight: 500;
+      position: relative;
+      text-shadow: 0 0 10px var(--secondary);
+    }
+    .nav-links a:hover::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background: var(--primary);
+    }
+    .section {
+      padding: 100px 2rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+    .hero {
+      background: linear-gradient(to right, #00f0ff 0%, #0099cc 100%);
+      color: #0b0b0b;
+      padding: 120px 2rem;
+      text-align: center;
+      border-radius: 10px;
+    }
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px rgba(0,0,0,0.2);
+    }
+    .hero p {
+      font-size: 1.2rem;
+      max-width: 800px;
+      margin: auto;
+      line-height: 1.8;
+    }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+    .stat-item {
+      background: var(--bg-mid);
+      padding: 1.5rem;
+      text-align: center;
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+    .stat-item:hover {
+      background: var(--bg-light);
+      transform: translateY(-5px);
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+    .feature {
+      background: var(--bg-mid);
+      padding: 1.5rem;
+      border-radius: 10px;
+      transition: var(--transition);
+    }
+    .feature:hover {
+      transform: translateX(10px);
+      box-shadow: 0 0 20px var(--secondary);
+    }
+    .icon {
+      width: 40px;
+      height: 40px;
+      margin: 1rem auto 1rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+    }
+    th, td {
+      padding: 1rem;
+      border: 1px solid #333;
+      text-align: left;
+    }
+    th {
+      background: var(--bg-light);
+    }
+    .timeline {
+      position: relative;
+      padding: 0;
+    }
+    .timeline:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 4px;
+      background: var(--primary);
+      height: 100%;
+      transform: translateX(-2px);
+    }
+    .timeline-item {
+      position: relative;
+      background: var(--bg-mid);
+      padding: 2rem;
+      border-radius: 10px;
+      margin-bottom: 2rem;
+      width: 100%;
+      left: 50%;
+      transform: translateX(-50%);
+      max-width: 800px;
+    }
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: 0px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: var(--primary);
+      width: 20px;
+      height: 20px;
+      border: 4px solid #000;
+      border-radius: 50%;
+      z-index: 1;
+    }
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+    .team-member {
+      background: var(--bg-mid);
+      border-radius: 10px;
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+    .team-member:hover {
+      background: var(--bg-light);
+    }
+    .contact-form {
+      background: var(--bg-mid);
+      padding: 2rem;
+      border-radius: 10px;
+      max-width: 600px;
+      margin: auto;
+    }
+    .contact-form input, .contact-form textarea {
+      width: 100%;
+      padding: 1rem;
+      margin: 1rem 0;
+      background: var(--bg-dark);
+      color: var(--text-main);
+      border: 1px solid var(--secondary);
+      border-radius: 5px;
+    }
+    .contact-form button {
+      background: var(--primary);
+      color: #000;
+      border: none;
+      padding: 1rem 2rem;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .contact-form button:hover {
+      background: var(--secondary);
+      box-shadow: 0 0 20px var(--primary);
+    }
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="logo">QuantFlow AI</div>
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#validation">Validation</a></li>
+        <li><a href="#team">Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Innovative Institutional Funding Platform</h1>
+    <p>Transforming capital access and algorithmic trading infrastructure through cutting-edge quantitative solutions</p>
+  </section>
+
+  <section class="section" id="about">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Strategic Context &amp; Industry Challenge</h2>
+    <div class="grid-2">
+      <div>
+        <h3 style="color: var(--secondary);">Capital Access Barrier</h3>
+        <ul class="stats">
+          <li class="stat-item">87% of institutional investors require $5M AUM</li>
+          <li class="stat-item">Excludes 90% of discretionary capital</li>
+          <li class="stat-item">McKinsey 2023 Capital Access Report</li>
+        </ul>
+      </div>
+      <div>
+        <h3 style="color: var(--secondary);">Regulatory &amp; Risk Paradigm</h3>
+        <ul>
+          <li>EMA 2024 Risk Framework</li>
+          <li>73% of quantitative strategies affected</li>
+          <li>CFA Institute 2024 requirements</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="solution">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Core Strategic Solution</h2>
+    <div class="grid-2">
+      <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25247.png" class="icon" alt="Strategy"/>
+        <h3>Integrated Strategy Pipeline (ISP)</h3>
+        <ul>
+          <li>End-to-end 7-minute deployment</li>
+          <li>3-stage validation system</li>
+          <li>Adaptive back-testing engine</li>
+        </ul>
+      </div>
+      <div class="feature">
+        <img src="https://cdn-icons-png.flaticon.com/512/25/25602.png" class="icon" alt="Performance"/>
+        <h3>Verified Performance Ledger (VPL)</h3>
+        <ul>
+          <li>Blockchain-based PnL validation</li>
+          <li>0.98 correlation accuracy</li>
+          <li>Dual-vendor market data feeds</li>
+        </ul>
+      </div>
+    </div>
+    <div class="feature" style="margin-top: 2rem;">
+      <img src="https://cdn-icons-png.flaticon.com/512/1150/1150791.png" class="icon" alt="Regulations"/>
+      <h3>Regulatory Compliance Infrastructure (RCI)</h3>
+      <ul>
+        <li>Pre-approved FCA/MSCI framework</li>
+        <li>Market impact modeling</li>
+        <li>Stress testing under ESG scenarios</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Financial Modeling Framework</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Horizon</th>
+          <th>Revenue Streams</th>
+          <th>Projected ARR</th>
+          <th>EBITDA Margin</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>12M</td>
+          <td>Strategy Subscription</td>
+          <td>$150M</td>
+          <td>62%</td>
+        </tr>
+        <tr>
+          <td>24M</td>
+          <td>Institutional API Licensing + Brokering</td>
+          <td>$375M</td>
+          <td>71%</td>
+        </tr>
+        <tr>
+          <td>36M</td>
+          <td>Strategy Marketplace</td>
+          <td>$540M</td>
+          <td>79%</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="section" id="validation">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Proven Validation</h2>
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>2024 Q1-2024 Q2</h3>
+        <p>Live System Performance with $30M Managed Capital</p>
+        <ul>
+          <li>18.7% Annualized Return vs 9.2% benchmark</li>
+          <li>7.3% Max DD vs 12.5% median</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <h3>2024 Q3</h3>
+        <p>Tradeproc Partnership</p>
+        <ul>
+          <li>23% faster fill rates</li>
+          <li>6.2 bps execution cost reduction</li>
+        </ul>
+      </div>
+      <div class="timeline-item">
+        <h3>Q3 2024</h3>
+        <p>MSCI ESG Compliance Certification</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="team">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Leadership &amp; Technical Excellence</h2>
+    <div class="team-grid">
+      <div class="team-member">
+        <h3>Dr. Li Wei</h3>
+        <p><strong>CTO</strong> | Former Head of Algorithmic Trading at Two Sigma</p>
+        <ul>
+          <li>11 US Patents in predictive modeling</li>
+          <li>Managed $1.8B in quantitative strategies</li>
+        </ul>
+      </div>
+      <div class="team-member">
+        <h3>Emily Zhang</h3>
+        <p><strong>COO</strong> | Senior Trading Architect at Morgan Stanley</p>
+        <ul>
+          <li>Designed $4.2B smart order routing system</li>
+          <li>13.4% P&L improvement</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <h2 style="color: var(--primary); text-align: center; margin-bottom: 2rem;">Contact Us</h2>
+    <form class="contact-form">
+      <input type="text" placeholder="Your Name" required />
+      <input type="email" placeholder="Your Email" required />
+      <textarea rows="5" placeholder="Your Message" required></textarea>
+      <button type="submit">Send Inquiry</button>
+    </form>
+  </section>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const sections = document.querySelectorAll('.section');
+      const navLinks = document.querySelectorAll('.nav-links a');
+      
+      window.addEventListener('scroll', () => {
+        let current = '';
+        sections.forEach(section => {
+          const sectionTop = section.offsetTop;
+          const sectionHeight = section.clientHeight;
+          const scrollBottom = sectionTop + sectionHeight;
+          if (scrollBottom > scrollY) {
+            current = 'section' + section.getAttribute('id');
+          }
+        });
+        
+        navLinks.forEach(link => {
+          link.classList.remove('active');
+          if (link.getAttribute('href') === current) {
+            link.classList.add('active');
+          }
+        });
+      });
+    });
+  </script>
+</body>
